@@ -1,0 +1,106 @@
+CREATE TABLE user_type (
+    user_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    role ENUM('Resident', 'staff', 'admin')
+);
+
+CREATE TABLE users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_type_id INT,
+    username VARCHAR(255) UNIQUE,
+    password VARCHAR(255),
+    FOREIGN KEY (user_type_id) REFERENCES user_type(user_type_id)
+);
+
+CREATE TABLE Patient (
+    patient_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NULL,
+    name VARCHAR(255),
+    Date_of_Birth DATE,
+    address TEXT,
+    contact_number INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE staff_position (
+    staff_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    role TEXT
+);
+
+CREATE TABLE staff (
+    staff_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    staff_type_id INT,
+    name VARCHAR(255),
+    contact_number INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (staff_type_id) REFERENCES staff_position(staff_type_id)
+);
+
+CREATE TABLE Appointment (
+    appointment_id INT PRIMARY KEY AUTO_INCREMENT,
+    patient_id INT,
+    staff_id INT,
+    status ENUM('Approved', 'Rejected', 'Pending')
+    date DATE,
+    time TIME,
+    FOREIGN KEY (patient_id) REFERENCES Patient(patient_id),
+    FOREIGN KEY (staff_id) REFERENCES staff(staff_id)
+);
+
+CREATE TABLE Notification (
+    notification_id INT PRIMARY KEY AUTO_INCREMENT,
+    appointment_id INT,
+    message TEXT,
+    date_sent DATETIME,
+    status ENUM('Unread', 'Read'),
+    FOREIGN KEY (appointment_id) REFERENCES Appointment(appointment_id)
+);
+
+CREATE TABLE MedicalRecord (
+    record_id INT PRIMARY KEY AUTO_INCREMENT,
+    patient_id INT,
+    worker_id INT,
+    visit_date DATE,
+    visit_type ENUM('Walk-In', 'Appointment'),
+    diagnosis TEXT,
+    treatment TEXT,
+    notes TEXT,
+    FOREIGN KEY (patient_id) REFERENCES Patient(patient_id),
+    FOREIGN KEY (worker_id) REFERENCES staff(staff_id)
+);
+
+CREATE TABLE Medical_Inventory (
+    medicine_id INT AUTO_INCREMENT PRIMARY KEY,
+    edit_by INT NULL,
+    medicine_name VARCHAR(255) NOT NULL,
+    stock_quantity INT DEFAULT 0,
+    CONSTRAINT fk_inventory_editor FOREIGN KEY (edit_by) REFERENCES staff(staff_id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+
+CREATE TABLE Reports (
+    report_id INT PRIMARY KEY AUTO_INCREMENT,
+    generated_by INT,
+    generate_date DATETIME,
+    patientsserved INT,
+    note TEXT,
+    FOREIGN KEY (generated_by) REFERENCES staff(staff_id)
+);
+
+
+
+
+
+
+CREATE TABLE activity_log (
+    log_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NULL,
+    username VARCHAR(255),
+    action VARCHAR(255),
+    module VARCHAR(255),  
+    details TEXT,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP.
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);

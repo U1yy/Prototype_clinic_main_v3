@@ -1,0 +1,379 @@
+/* ============================
+   GLOBAL
+============================ */
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Smooth fade animation */
+@keyframes fade {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fade 0.4s ease;
+}
+
+/* ============================
+   GLASS EFFECT LAYOUT
+============================ */
+.glass-effect {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+main h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #374151;
+}
+
+main p {
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* ============================
+   BUTTONS
+============================ */
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* Utility button colors */
+.bg-blue-100       { background: #dbeafe !important; }
+.bg-blue-100:hover { background: #bfdbfe !important; }
+
+.bg-red-100        { background: #fee2e2 !important; }
+.bg-red-100:hover  { background: #fecaca !important; }
+
+.bg-green-600      { background: #16a34a !important; }
+.bg-green-600:hover{ background: #15803d !important; }
+
+/* Back button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #0066cc;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: #004c99;
+}
+
+/* ============================
+   TABLES
+============================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: linear-gradient(to right, #f9fafb, #f3f4f6);
+  border-bottom: 2px solid #3b82f6;
+}
+
+thead th {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+tbody td {
+  padding: 14px 20px;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+tbody tr {
+  transition: 0.25s;
+}
+
+tbody tr:hover {
+  background: #eff6ff;
+}
+
+/* Flexible action buttons in table */
+td.flex {
+  display: flex;
+  gap: 8px;
+}
+
+/* ============================
+   MODALS (Custom + Bootstrap Overrides)
+============================ */
+#modal-add-patient,
+[id*="modal-edit-"],
+#deletePatientModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+#modal-add-patient.active,
+[id*="modal-edit-"].active,
+#deletePatientModal.active {
+  display: flex;
+}
+
+.modal-box {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 420px;
+  animation: fade 0.35s ease;
+}
+
+/* Bootstrap modal overrides for consistency */
+.modal-content.glass-effect {
+  border-radius: 18px;
+  padding: 0; /* Let header/body handle padding */
+}
+
+.modal-header {
+  border-bottom: none;
+  padding: 20px 24px 10px;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.btn-close {
+  opacity: 0.7;
+  transition: 0.2s;
+}
+
+.btn-close:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 0 24px 24px;
+}
+
+/* Inputs + Labels (Override Bootstrap form-control) */
+.modal-body label,
+.modal-box label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.modal-body input,
+.modal-body textarea,
+.modal-body .form-control,
+.modal-box input,
+.modal-box textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus,
+.modal-body .form-control:focus,
+.modal-box input:focus,
+.modal-box textarea:focus {
+  outline: none;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(34,197,94,.3);
+}
+
+/* File input specific */
+.modal-body input[type="file"] {
+  padding: 8px; /* Slightly less for file inputs */
+}
+
+/* Profile image preview */
+.profile-preview {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-preview img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d1d5db;
+}
+
+/* Modal buttons (Override Bootstrap btn) */
+.modal-body .btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.modal-body .btn-primary {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ============================
+   FLASH MESSAGE
+============================ */
+.flash-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border-left: 4px solid #22c55e;
+  padding: 14px 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  animation: fade 0.4s ease;
+}
+
+.flash-success p {
+  color: #166534;
+  font-weight: 600;
+}
+
+.flash-success .icon {
+  background: #dcfce7;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flash-success .icon i {
+  color: #16a34a;
+  font-size: 20px;
+}
+
+
+.modal-header {
+border-bottom: 1px solid #e5e7eb;
+padding: 16px 24px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.modal-title {
+font-size: 1.25rem;
+font-weight: 600;
+color: #1f2937;
+}
+.btn-close {
+background: none;
+border: none;
+font-size: 1.5rem;
+color: #6b7280;
+cursor: pointer;
+transition: color 0.2s;
+}
+.btn-close:hover {
+color: #1f2937;
+}
+.modal-body {
+padding: 24px;
+}
+.profile-preview {
+text-align: center;
+margin-bottom: 24px;
+}
+.profile-preview img {
+width: 100px;
+height: 100px;
+border-radius: 50%;
+object-fit: cover;
+border: 3px solid #e5e7eb;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.profile-preview p {
+margin-top: 8px;
+font-size: 0.875rem;
+color: #6b7280;
+}
+form label {
+display: block;
+margin-bottom: 8px;
+font-weight: 500;
+color: #374151;
+font-size: 0.875rem;
+}
+form input[type="text"],
+form input[type="date"],
+form textarea,
+form input[type="file"] {
+width: 100%;
+padding: 10px 12px;
+border: 1px solid #d1d5db;
+border-radius: 8px;
+font-size: 0.875rem;
+color: #1f2937;
+background-color: #f9fafb;
+transition: border-color 0.2s, box-shadow 0.2s;
+}
+form input[type="text"]:focus,
+form input[type="date"]:focus,
+form textarea:focus,
+form input[type="file"]:focus {
+border-color: #3b82f6;
+box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+outline: none;
+}
+form textarea {
+min-height: 80px;
+resize: vertical;
+}
+form .mb-2 {
+margin-bottom: 16px;
+}
+form button[type="submit"] {
+width: 100%;
+padding: 12px;
+background-color: #2563eb;
+color: white;
+font-weight: 600;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: background-color 0.2s;
+}
+form button[type="submit"]:hover {
+background-color: #1d4ed8;
+}
